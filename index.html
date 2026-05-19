@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القنابل النووية النحوية 💣✨</title>
+    <style>
+        :root {
+            --bg-primary: #0f0f12;
+            --bg-secondary: #16161a;
+            --bg-card: #1f1f25;
+            --text-main: #f3f4f6;
+            --text-muted: #a3a3a3;
+            --accent: #ff4757;
+            --accent-hover: #ff6b81;
+            --verb-color: #54a0ff;
+            --noun-color: #2ed573;
+            --particle-color: #ffa502;
+            --border: #2a2a35;
+            --shadow-color: rgba(0, 0, 0, 0.4);
+        }
+        .light-mode {
+            --bg-primary: #f5f6fa;
+            --bg-secondary: #ffffff;
+            --bg-card: #f8f9fa;
+            --text-main: #2f3542;
+            --text-muted: #57606f;
+            --accent: #e84118;
+            --accent-hover: #c23616;
+            --verb-color: #1e90ff;
+            --noun-color: #4cd137;
+            --particle-color: #e1b12c;
+            --border: #dcdde1;
+            --shadow-color: rgba(0, 0, 0, 0.08);
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s, transform 0.2s, box-shadow 0.3s;
+        }
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            padding: 25px;
+            padding-bottom: 80px;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto 30px auto;
+            background-color: var(--bg-secondary);
+            padding: 20px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px var(--shadow-color);
+            border: 1px solid var(--border);
+        }
+        .app-title {
+            font-size: 26px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+        }
+        .theme-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 10px var(--shadow-color);
+        }
+        .theme-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .part-container {
+            background-color: var(--bg-secondary);
+            border-radius: 24px;
+            padding: 25px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 20px var(--shadow-color);
+        }
+        .part-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .part-title:hover {
+            color: var(--accent);
+        }
+        .rule-card {
+            background-color: var(--bg-card);
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px var(--shadow-color);
+            border: 1px solid var(--border);
+        }
+        .rule-card:last-child {
+            margin-bottom: 0;
+        }
+        .rule-header {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--accent);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .rule-header:hover {
+            transform: translateX(-5px);
+        }
+        .icon-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 15px;
+        }
+        .tab-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 14px 22px;
+            border-radius: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            flex: 1;
+            justify-content: center;
+            box-shadow: 0 4px 8px var(--shadow-color);
+        }
+        .tab-btn:hover {
+            border-color: var(--accent);
+            background-color: rgba(255, 71, 87, 0.08);
+            transform: translateY(-2px);
+        }
+        .tab-btn.active {
+            background-color: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            box-shadow: 0 6px 15px rgba(255, 71, 87, 0.3);
+        }
+        .content-section {
+            background-color: var(--bg-secondary);
+            border-radius: 14px;
+            padding: 22px;
+            min-height: 120px;
+            border: 1px solid var(--border);
+            line-height: 1.9;
+            font-size: 17px;
+            box-shadow: inset 0 2px 8px var(--shadow-color);
+        }
+        .hidden {
+            display: none;
+        }
+        .grammar-detective {
+            background: var(--bg-primary);
+            padding: 18px;
+            border-radius: 12px;
+            border-right: 5px solid var(--accent);
+            margin-top: 15px;
+            box-shadow: 0 4px 10px var(--shadow-color);
+        }
+        .v { color: var(--verb-color); font-weight: bold; cursor: pointer; padding: 2px 4px; border-radius: 4px; }
+        .n { color: var(--noun-color); font-weight: bold; cursor: pointer; padding: 2px 4px; border-radius: 4px; }
+        .p { color: var(--particle-color); font-weight: bold; cursor: pointer; padding: 2px 4px; border-radius: 4px; }
+        .v:hover { background: rgba(84, 160, 255, 0.15); }
+        .n:hover { background: rgba(46, 213, 115, 0.15); }
+        .p:hover { background: rgba(255, 165, 2, 0.15); }
+        
+        .legend {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 18px;
+            font-size: 15px;
+            flex-wrap: wrap;
+            background: var(--bg-primary);
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        .legend-item { display: flex; align-items: center; gap: 8px; }
+        .dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+        
+        .puzzle-container {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            align-items: center;
+            padding: 10px 0;
+        }
+        .puzzle-slots {
+            display: flex;
+            gap: 12px;
+            min-height: 60px;
+            border: 2px dashed var(--accent);
+            width: 100%;
+            border-radius: 12px;
+            padding: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            background: var(--bg-primary);
+        }
+        .puzzle-words {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        .word-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            user-select: none;
+            font-weight: 600;
+            box-shadow: 0 4px 8px var(--shadow-color);
+        }
+        .word-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px var(--shadow-color);
+        }
+        .word-card:active {
+            transform: scale(0.95);
+        }
+        .puzzle-feedback {
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 8px;
+            text-align: center;
+        }
+        @media (max-width: 600px) {
+            .icon-tabs {
+                flex-direction: column;
+                gap: 10px;
+            }
+            header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="app-title" onclick="speakText('الْقَنَابِلُ النَّوَوِيَّةُ النَّحْوِيَّةُ')">
+            <span>💣</span> القنابل النووية النحوية ✨
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">
+            🌙 الوضع الداكن
+        </button>
+    </header>
+  
+    <div class="container" id="appContainer"></div>
+
+    <script>
+        // دالة إزالة التشكيل للعرض البصري فقط مع الاحتفاظ بالأصل للنطق
+        function removeDiacritics(text) {
+            return text.replace(/[\u064B-\u0652]/g, "");
+        }
+
+        // إعدادات النطق الصوتي الذكي
+        function speakText(voicedText) {
+            window.speechSynthesis.cancel();
+            const cleanText = voicedText.replace(/[\\/←{}]/g, ' ');
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.lang = 'ar-EG';
+            utterance.rate = 0.85; 
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // تبديل السمات (الوضع الفاتح والداكن)
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeBtn');
+            body.classList.toggle('light-mode');
+            if(body.classList.contains('light-mode')) {
+                btn.innerHTML = "☀️ الوضع الفاتح";
+                speakText('الْوَضْعُ الْفَاتِحُ');
+            } else {
+                btn.innerHTML = "🌙 الوضع الداكن";
+                speakText('الْوَضْعُ الدَّاكِنُ');
+            }
+        }
+
+        // الداتا الخام متضمنة النصوص بالتشكيل بالكامل للنطق الصوتي
+        const appData = {
+            parts: [
+                {
+                    titleVoiced: "الجُزْءُ الأَوَّلُ: الوَحْدَةُ الأُولَى (النُّطْقُ وَالإِمْلَاءُ)",
+                    rules: [
+                        {
+                            id: "rule_1",
+                            nameVoiced: "هَمْزَةُ القَطْعِ وَأَلِفُ الوَصْلِ",
+                            labVoiced: "لِمَعْرِفَةِ نَوْعِ الأَلِفِ فِي بِدَايَةِ الكَلِمَةِ، يَجِبُ أَوَّلاً تَحْدِيدُ نَوْعِ الكَلِمَةِ: اسْمٌ، أَوْ حَرْفٌ، أَوْ فِعْلٌ، أَوْ مَصْدَرٌ.\nالأَسْمَاءُ: جَمِيعُ الأَسْمَاءِ المَبْدُوءَةِ بِهَمْزَةٍ تَكُونُ هَمْزَتُهَا هَمْزَةَ قَطْعٍ، مِثْلُ: (أَحْمَدُ، أُسَامَةُ، إِمِيرُ)، بِاسْتِثْنَاءِ تِسْعَةِ أَسْمَاءٍ فَقَطْ فَإِنَّهَا تَبْدَأُ بِأَلِفِ وَصْلٍ، وَهِيَ: (اسْمٌ، ابْنٌ، ابْنَةٌ، امْرُؤٌ، امْرَأَةٌ، اثْنَانِ، اثْنَتَانِ، ايْمُ اللَّهِ، ايْمُنُ اللَّهِ). وَالمُثَنَّى مِنْ هَذِهِ الأَسْمَاءِ التِّسْعَةِ يَتْبَعُهَا فِي الوَصْلِ مِثْلُ: (اسْمَانِ، ابْنَانِ)، أَمَّا إِذَا جُمِعَتْ فَتَتَحَوَّلُ إِلَى هَمْزَةِ قَطْعٍ مِثْلُ: (أَسْمَاءٌ).\nالحُرُوفُ: جَمِيعُ الحُرُوفِ المَبْدُوءَةِ بِهَمْزَةٍ تَكُونُ هَمْزَتُهَا هَمْزَةَ قَطْعٍ، مِثْلُ: (إِنَّ، أَنَّ، إِلَى، أَوْ)، بِاسْتِثْنَاءِ حَرْفٍ وَاحِدٍ فَقَطْ وَهُوَ (أَلْ) التَّعْرِيفِ الدَّالَّةِ عَلَى اللَّامِ الشَّمْسِيَّةِ أَوِ القَمَرِيَّةِ مِثْلُ: (الحَقُّ، السَّبِيلُ)، فَأَلِفُهَا أَلِفُ وَصْلٍ.\nالأَفْعَالُ وَالمَصَادِرُ: لِمَعْرِفَةِ نَوْعِ الهمْزَةِ فِيهَا، يَجِبُ العَوْدَةُ دَائِماً إِلَى زَمَنِ المَاضِي وَعَدُّ حُرُوفِهِ:\nالفِعْلُ المُضَارِعُ: جَمِيعُ الأَفْعَالِ المُضَارِعَةِ المَبْدُوءَةِ بِهَمْزَةٍ هَمْزَتُهَا هِيَ هَمْزَةُ قَطْعٍ دَائِماً دُونَ النَّظَرِ إِلَى عَدَدِ الحُرُوفِ، مِثْلُ: (أَسْتَمْتِعُ، أَتَعَلَّمُ، أَكْتُبُ).\nالفِعْلُ المَاضِي وَالمَصْدَرُ: إِذَا كَانَ الفِعْلُ المَاضِي ثُلَاثِيّاً أَوْ رُبَاعِيّاً، فَإِنَّ هَمْزَتَهُ وَهَمْزَةَ مَصْدَرِهِ تَكُونانِ قَطْعاً؛ مِثْلُ المَاضِي الثُّلَاثِيِّ: (أَخَذَ وَمَصْدَرُهُ أَخْذاً، أَمَرَ وَمَصْدَرُهُ أَمْراً)، وَالمَاضِي الرُّبَاعِيِّ: (أَكْرَمَ وَمَصْدَرُهُ إِكْرَاماً، أَشَارَ وَمَصْدَرُهُ إِشَارَةً). أَمَّا إِذَا كَانَ الفِعْلُ المَاضِي خُمَاسِيّاً أَوْ سُدَاسِيّاً، فَإِنَّ هَمْزَتَهُ وَهَمْزَةَ مَصْدَرِهِ تَكُونانِ وَصْلاً؛ مِثْلُ المَاضِي الخُمَاسِيِّ: (انْتَصَرَ وَمَصْدَرُهُ انْتِصَاراً، انْقَسَمَ وَمَصْدَرُهُ انْقَسَمَاً)، وَالمَاضِي السُّدَاسِيِّ: (اسْتَخْرَجَ وَمَصْدَرُهُ اسْتَخْرَاجاً، اطْمَأَنَّ وَمَصْدَرُهُ اطْمِئْنَاناً).\nفِعْلُ الأَمْرِ: جَمِيعُ أَفْعَالِ الأَمْرِ تَبْدَأُ بِأَلِفِ وَصْلٍ، مِثْلُ: (اسْمَعْ، احْتَرِمْ، اطْمَئِنَّ)، بِاسْتِثْنَاءِ الأَمْرِ مِنَ الفِعْلِ الرُّبَاعِيِّ فَقَطْ فَإِنَّهُ يَأْتِي دَائِماً بِهَمْزَةِ قَطْعٍ، مِثْلُ: (أَحْسِنْ، أَكْرِمْ).",
+                            detectiveHTML: `أمثلة توضيحية مكثفة للمحقق النحوي:<br><div class="grammar-detective">١. <span class="v" onclick="speakText('أَكْرَمَ')">أكرم</span> <span class="n" onclick="speakText('أَحْمَدُ')">أحمد</span> <span class="n" onclick="speakText('إِسْمَاعِيلَ')">إسماعيل</span>.<br>٢. <span class="v" onclick="speakText('اسْتَخْرَجَ')">استخرج</span> <span class="n" onclick="speakText('العَامِلُ')">العامل</span> <span class="n" onclick="speakText('النِّفْطَ')">النفط</span> <span class="n" onclick="speakText('اسْتِخْرَاجاً')">استخراجا</span>.<br>٣. <span class="p" onclick="speakText('إِنَّ')">إن</span> <span class="n" onclick="speakText('الحَقُّ')">الحق</span> <span class="v" onclick="speakText('يَنْتَصِرُ')">ينتصر</span> <span class="p" onclick="speakText('إِلَى')">إلى</span> <span class="n" onclick="speakText('النِّهَايَةِ')">النهاية</span>.</div>`,
+                            detectiveVoiced: "أمثلة توضيحية مكثفة للمحقق النحوي. واحد: أَكْرَمَ أَحْمَدُ إِسْمَاعِيلَ. اثنين: اسْتَخْرَجَ العَامِلُ النِّفْطَ اسْتِخْرَاجاً. ثلاثة: إِنَّ الحَقُّ يَنْتَصِرُ إِلَى النِّهَايَةِ.",
+                            puzzleWords: ["أَحْمَدُ", "اسْتَمْتِعُ", "بِالقِرَاءَةِ", "إِكْرَاماً"],
+                            puzzleTarget: "أحمد استمتع بالقراءة إكراما",
+                            puzzleVoiced: "أَحْمَدُ اسْتَمْتِعُ بِالقِرَاءَةِ إِكْرَاماً"
+                        },
+                        {
+                            id: "rule_2",
+                            nameVoiced: "هَمْزَةُ الاسْتِفْهَامِ وَأَحْكَامُ دُخُولِهَا",
+                            labVoiced: "عِنْدَ دُخُولِ هَمْزَةِ الاسْتِفْهَامِ (وَهِيَ أَدَاةٌ بِمَعْنَى هَلْ) عَلَى الكَلِمَاتِ، فَإِنَّهَا تَتَأَثَّرُ بِالحَرْفِ الَّذِي يَلِيهَا مُبَاشَرَةً بِنَاءً عَلَى ثَلَاثِ حَالَاتٍ:\nالدُّخُولُ عَلَى أَلِفِ الوَصْلِ: إِذَا دَخَلَتْ هَمْزَةُ الاسْتِفْهَامِ عَلَى كَلِمَةٍ تَبْدَأُ بِأَلِفِ وَصْلٍ، تُحْذَفُ أَلِفُ الوَصْلِ تَمَاماً لَفْظاً وَخَطّاً، مِثْلُ: (اسْتَعَدَّ الرَّجُلُ ← أَسْتَعَدَّ الرَّجُلُ؟)، وَمِنْهُ قَوْلُهُ تَعَالَى: {اصْطَفَى البَنَاتِ عَلَى البَنِينَ} وَأَصْلُهَا (اصْطَفَى).\nالدُّخُولُ عَلَى أَلِ التَّعْرِيفِ: إِذَا دَخَلَتْ هَمْزَةُ الاسْتِفْهَامِ عَلَى كَلِمَةٍ تَبْدَأُ بِـ (أَلِ) التَّعْرِيفِ، تُدْمَجُ هَمْزَةُ الاسْتِفْهَامِ مَعَ أَلِفِ الوَصْلِ وَتَتَحَوَّلَانِ مَعاً إِلَى هَمْزَةِ مَدٍّ، مِثْلُ: (الحَقُّ ظَاهِرٌ ← آلْحَقُّ ظَاهِرٌ؟).\nالدُّخُولُ عَلَى هَمْزَةِ القَطْعِ: إِذَا دَخَلَتْ هَمْزَةُ الاسْتِفْهَامِ عَلَى كَلِمَةٍ تَبْدَأُ بِهَمْزَةِ قَطْعٍ، تَبْقَى الهمْزَتَانِ مَكْتُوبَتَيْنِ دُونَ تَغْيِيرٍ أَوْ حَذْفٍ، مِثْلُ: (أَنْتَ ← أَأَنْتَ فَعَلْتَ هَذَا؟).",
+                            detectiveHTML: `<div class="grammar-detective">١. <span class="p" onclick="speakText('أَسْتَعَدَّ')">أستعد</span> <span class="n" onclick="speakText('الرَّجُلُ')">الرجل</span>؟<br>٢. <span class="p" onclick="speakText('آلْحَقُّ')">آلحق</span> <span class="n" onclick="speakText('ظَاهِرٌ')">ظاهر</span>？<br>٣. <span class="p" onclick="speakText('أَأَنْتَ')">أأنت</span> <span class="v" onclick="speakText('فَعَلْتَ')">فعلت</span> <span class="n" onclick="speakText('هَذَا')">هذا</span>؟</div>`,
+                            detectiveVoiced: "واحد: أَسْتَعَدَّ الرَّجُلُ؟ اثنين: آلْحَقُّ ظَاهِرٌ؟ ثلاثة: أَأَنْتَ فَعَلْتَ هَذَا؟",
+                            puzzleWords: ["أَأَنْتَ", "قُلْتَ", "آلْحَقُّ", "ظَاهِرٌ؟"],
+                            puzzleTarget: "أأنت قلت آلحق ظاهر؟",
+                            puzzleVoiced: "أَأَنْتَ قُلْتَ آلْحَقُّ ظَاهِرٌ؟"
+                        },
+                        {
+                            id: "rule_3",
+                            nameVoiced: "هَمْزَةُ المَدِّ: أَشْكَالُهَا وَأَصْلُهَا",
+                            labVoiced: "هَمْزَةُ المَدِّ هِيَ عِبَارَةٌ عَنْ حَرْفَيْنِ مُدْمَجَيْنِ، وَتُعْتَبَرُ فِي حُكْمِ هَمْزَةِ القَطْعِ، وَلَهَا أَصْلَانِ يَنْبَغِي التَّفْرِيقُ بَيْنَهُمَا:\nتَتَكَوَّنُ مِنْ هَمْزَتَيْ قَطْعٍ مُتَتَالِيَتَيْنِ: وَتَأْتِي فِي مَوْضِعَيْنِ؛ الأَوَّلُ: فِي الجُمُوعِ الَّتِي يَكُونُ مُفْرَدُهَا مَبْدُوءاً بِهَمْزَةِ قَطْعٍ مِثْلُ: (آدَابٌ وَمُفْرَدُهَا أَدَبٌ، آثَارٌ وَمُفْرَدُهَا أَثَرٌ). وَالمَوْضِعُ الثَّانِي: فِي الفِعْلِ المُضَارِعِ المُسْنَدِ إِلَى المُتَكَلِّمِ المُفْرَدِ مِثْلُ: (أَنَا آخُذُ، أَنَا آكُلُ، أَنَا آمُرُ)، وَفِي الفِعْلِ المَاضِي ثُلَاثِيِّ الحُرُوفِ إِذَا كَانَ مُضَارِعُهُ لَا يَحْتَوِي عَلَى أَلِفٍ فِي وَسَطِهِ مِثْلُ: (آمَنَ مُضَارِعُهُ يُؤْمِنُ، آزَرَ مُضَارِعُهُ يُؤَازِرُ).\nتَتَكَوَّنُ مِنْ هَمْزَةِ قَطْعٍ تَلِيهَا أَلِفُ مَدٍّ: وَتَأْتِي دَائِماً فِي اسْمِ الفَاعِلِ المُشْتَقِّ مِنَ الفِعْلِ الثُّلَاثِيِّ المَهْمُوزِ الفَاءِ وَالَّذِي يُصَاغُ عَلَى وَزْنِ (فَاعِلٍ)، مِثْلُ: (آخِذٌ، آمِرٌ, آثِرٌ، آسِرٌ)، كَمَا تَأْتِي فِي الفِعْلِ المَاضِي الَّذِي يَظْهَرُ فِي مُنْتَصَفِ مُضَارِعِهِ أَلِفٌ.",
+                            detectiveHTML: `<div class="grammar-detective">١. <span class="n" onclick="speakText('أَنَا')">أنا</span> <span class="v" onclick="speakText('آخُذُ')">آخذ</span> <span class="n" onclick="speakText('الآدَابَ')">الآداب</span> <span class="p" onclick="speakText('عَنْ')">عن</span> <span class="n" onclick="speakText('العُلَمَاءِ')">العلماء</span>.<br>٢. <span class="n" onclick="speakText('اللَّهُ')">الله</span> <span class="v" onclick="speakText('آمَنَ')">آمن</span> <span class="n" onclick="speakText('بِهِ')">به</span> <span class="n" onclick="speakText('المُؤْمِنُونَ')">المؤمنون</span>.</div>`,
+                            detectiveVoiced: "واحد: أَنَا آخُذُ الآدَابَ عَنْ العُلَمَاءِ. اثنين: اللَّهُ آمَنَ بِهِ المُؤْمِنُونَ.",
+                            puzzleWords: ["أَنَا", "آكُلُ", "الطَّعَامَ", "بِآدَابٍ"],
+                            puzzleTarget: "أنا آكل الطعام بآداب",
+                            puzzleVoiced: "أَنَا آكُلُ الطَّعَامَ بِآدَابٍ"
+                        },
+                        {
+                            id: "rule_4",
+                            nameVoiced: "قَوَاعِدُ كِتَابَةِ الهَمْزَةِ المُتَوَسِّطَةِ",
+                            labVoiced: "تَعْتَمِدُ كِتَابَةُ الهَمْزَةِ المُتَوَسِّطَةِ الَّتِي تَقَعُ فِي وَسَطِ الكَلِمَةِ عَلَى تَحْدِيدِ حَرَكَتِهَا وَحَرَكَةِ الحَرْفِ الَّذِي يَسْبِقُهَا مُبَاشَرَةً، ثُمَّ تَطْبِيقِ قَاعِدَةِ (أَقْوَى الحَرَكَاتِ) لِكِتَابَةِ الهَمْزَةِ عَلَى الحَرْفِ المُنَاسِبِ لِلْحَرَكَةِ الأَقْوَى. تَرْتِيبُ الحَرَكَاتِ مِنَ الأَقْوَى إِلَى الأَضْعَفِ هُوَ: الكَسْرَةُ (وَتُنَاسِبُهَا النَّبْرَةُ) ← الضَّمَّةُ (وَتُنَاسِبُهَا الوَاوُ) ← الفَتْحَةُ (وَتُنَاسِبُهَا الأَلِفُ) ← السُّكُونُ (وَهُوَ الأَضْعَفُ).\nالكِتَابَةُ عَلَى نَبْرَةٍ: إِذَا كَانَتِ الحَرَكَةُ الأَقْوَى هِيَ الكَسْرَةَ، مِثْلُ: (تَنْشِئَةٌ)، حَيْثُ الحَرْفُ الَّذِي قَبْلَهَا مَكْسُورٌ وَالهَمْزَةُ مَفْتُوحَةٌ، وَالكَسْرَةُ أَقْوَى مِنَ الفَتْحَةِ. كَمَا تُعَامَلُ اليَاءُ السَّاكِنَةُ مُعَامَلَةَ الكَسْرَةِ تَمَاماً فِي القُوَّةِ مِثْلُ: (هَيْئَةٌ)، فَنَظَراً لِوُجُودِ يَاءٍ سَاكِنَةٍ قَبْلَهَا تُكْتَبُ عَلَى نَبْرَةٍ.\nالكِتَابَةُ عَلَى الوَاوِ: إِذَا كَانَتِ الحَرَكَةُ الأَقْوَى هِيَ الضَّمَّةَ، مِثْلُ: (مُؤَامَرَةٌ)، فَالمِيمُ مَضْمُومَةٌ وَالهَمْزَةُ مَفْتُوحَةٌ، وَالضَّمَّةُ أَقْوَى مِنَ الفَتْحَةِ.\nالكِتَابَةُ عَلَى الأَلِفِ: إِذَا كَانَتِ الحَرَكَةُ الأَقْوَى هِيَ الفَتْحَةَ، مِثْلُ: (مَسْأَلَةٌ)، فَالسِّينُ سَاكِنَةٌ وَالهَمْزَةُ مَفْتُوحَةٌ، وَالفَتْحَةُ أَقْوَى مِنَ السُّكُونِ.\nالكِتَابَةُ عَلَى السَّطْرِ: تُكْتَبُ الهَمْزَةُ المُتَوَسِّطَةُ عَلَى السَّطْرِ اسْتِثْنَاءً إِذَا جَاءَتْ مَفْتُوحَةً بَعْدَ أَلِفِ مَدٍّ أَوْ وَاوِ مَدٍّ، مِثْلُ: (قِرَاءَةٌ، بَرَاءَةٌ, مَسَاءَةٌ).\nمَلْحُوظَةٌ خَاصَّةٌ بِالهَمْزَةِ المُتَوَسِّطَةِ المَتْبُوعَةِ بِوَاوِ مَدٍّ: مِثْلُ (رَؤُوفٌ، شُؤُونٌ، كُؤُوسٌ) يَجُوزُ فِيهَا وَجْهَانِ؛ الأَوَّلُ: هُوَ الكِتَابَةُ الثَّابِتَةُ عَلَى الوَاوِ طِبْقاً لِلْقَاعِدَةِ الأَسَاسِيَّةِ (رُؤُوف/شُؤُون). وَالوَجْهُ الثَّانِي: يَعْتَمِدُ عَلَى الحَرْفِ الَّذِي يَسْبِقُ الهَمْزَةَ؛ إِذَا كَانَ حَرْفاً رَافِساً لَا يَتَّصِلُ بِمَا بَعْدَهُ (مِثْلُ الرَّاءِ فِي رَؤُوفٍ) تُكْتَبُ الهَمْزَةُ مُنْفَرِدَةً عَلَى السَّطْرِ (رَؤُوفٌ)، أَمَّا إِذَا كَانَ الحَرْفُ الَّذِي قَبْلَهَا يَتَّصِلُ بِمَا بَعْدَهُ (مِثْلُ الشِّينِ فِي شُؤُونٍ، وَالكَافِ فِي كُؤُوسٍ) تُكْتَبُ الهَمْزَةُ عَلَى نَبْرَةٍ لِتَتَّصِلَ بِمَا قَبْلَهَا وَبِمَا بَعْدَهَا (شُؤُونٌ، كُؤُوسٌ).",
+                            detectiveHTML: `<div class="grammar-detective">١. هذه <span class="n" onclick="speakText('هَيْئَةٌ')">هيئة</span> <span class="n" onclick="speakText('رَؤُوفَةٌ')">رؤوفة</span> تتابع <span class="n" onclick="speakText('شُؤُونٌ')">شؤون</span> الطلاب.<br>٢. حُلّتْ <span class="n" onclick="speakText('مَسْأَلَةٌ')">مسألة</span> <span class="n" onclick="speakText('القِرَاءَةِ')">القراءة</span> بنجاح.</div>`,
+                            detectiveVoiced: "واحد: هَذِهِ هَيْئَةٌ رَؤُوفَةٌ تُتَابِعُ شُؤُونُ الطُّلَّابِ. اثنين: حُلَّتْ مَسْأَلَةُ القِرَاءَةِ بِنَجَاحٍ.",
+                            puzzleWords: ["المَسْأَلَةُ", "تَخُصُّ", "شُؤُونُ", "العُمَّالِ"],
+                            puzzleTarget: "المسألة تخص شؤون العمال",
+                            puzzleVoiced: "المَسْأَلَةُ تَخُصُّ شُؤُونُ العُمَّالِ"
+                        },
+                        {
+                            id: "rule_5",
+                            nameVoiced: "قَوَاعِدُ كِتَابَةِ الهَمْزَةِ المُتَطَرِّفَةِ",
+                            labVoiced: "تُكْتَبُ الهَمْزَةُ المُتَطَرِّفَةُ الَّتِي تَقَعُ فِي نِهَايَةِ الكَلِمَةِ بِنَاءً عَلَى حَرَكَةِ الحَرْفِ الَّذِي يَسْبِقُهَا فَقَطْ، دُونَ النَّظَرِ لِحَرَكَةِ الهَمْزَةِ نَفْسِهَا:\nإِذَا كَانَ الحَرْفُ السَّابِقُ لَهَا مَضْمُوماً، تُكْتَبُ عَلَى الوَاوِ مِثْلُ: (تَنَبُّؤٌ).\nإِذَا كَانَ الحَرْفُ السَّابِقُ لَهَا مَفْتُوحاً، تُكْتَبُ عَلَى الأَلِفِ مِثْلُ: (قَرَأَ).\nإِذَا كَانَ الحَرْفُ السَّابِقُ لَهَا مَكْسُوراً، تُكْتَبُ عَلَى اليَاءِ مِثْلُ: (قُرِئَ).\nإِذَا كَانَ الحَرْفُ السَّابِقُ لَهَا سَاكِناً أَوْ حَرْفَ مَدٍّ، تُكْتَبُ مُنْفَرِدَةً عَلَى السَّطْرِ مِثْلُ: (شَيْءٌ، عِبْءٌ، سُوءٌ، جَزَاءٌ).",
+                            detectiveHTML: `<div class="grammar-detective"><span class="v" onclick="speakText('قَرَأَ')">قرأ</span> <span class="n" onclick="speakText('الطَّالِبُ')">الطالب</span> <span class="n" onclick="speakText('شَيْئاً')">شيئا</span> عَن <span class="n" onclick="speakText('التَّنَبُّؤِ')">التنبؤ</span> العلمي.</div>`,
+                            detectiveVoiced: "قَرَأَ الطَّالِبُ شَيْئاً عَنْ التَّنَبُّؤِ العِلْمِيِّ.",
+                            puzzleWords: ["قَرَأَ", "التَّلْمِيذُ", "كِتَابَ", "الْجَزَاءِ"],
+                            puzzleTarget: "قرأ التلميذ كتاب الجزاء",
+                            puzzleVoiced: "قَرَأَ التَّلْمِيذُ كِتَابَ الْجَزَاءِ"
+                        },
+                        {
+                            id: "rule_6",
+                            nameVoiced: "أَحْكَامُ تَنْوِينِ الهَمْزَةِ المُتَطَرِّفَةِ بِالفَتْحِ",
+                            labVoiced: "عِنْدَ تَنْوِينِ الكَلِمَاتِ المُنْتَهِيَةِ بِهَمْزَةٍ مُتَطَرِّفَةٍ بِالفَتْحِ، نَنْظُرُ إِلَى الحَرْفِ الَّذِي يَسْبِقُ الهَمْزَةَ:\nفِإِذَا كَانَ قَبْلَهَا أَلِفُ مَدٍّ، نَضَعُ التَّنْوِينَ فَوْقَ الهَمْزَةِ مُبَاشَرَةً وَلَا نَزِيدُ أَلِفاً بَعْدَهَا مَنْعاً لِوُقُوعِ الهَمْزَةِ بَيْنُ أَلِفَيْنِ مِثْلُ: (جَزَاءً).\nأَمَّا إِذَا لَمْ يَكُنْ قَبْلَهَا أَلِفُ مَدٍّ، نَزِيدُ أَلِفَ التَّنْوِينِ بَعْدَ الهَمْزَةِ مِثْلُ: (جُزْءاً).\nوَإِذَا كَانَتِ الكَلِمَةُ مِثْلُ (شَيْءٍ، عِبْءٍ) وَزِدْنَا أَلِفَ التَّنْوِينِ، نَنْظُرُ لِلْحَرْفِ قَبْلَ الهَمْزَةِ؛ فَإِذَا كَانَ حَرْفاً يَتَّصِلُ بِمَا بَعْدَهُ كَاليَاءِ وَالبَاءِ، تُقْلَبُ الهَمْزَةُ عَلَى نَبْرَةٍ وَتَتَّصِلُ بِالأَلِفِ (شَيْئاً، عِبْئاً)، أَمَّا إِذَا كَانَ حَرْفاً رَافِساً كَالوَّاوِ، تَبْقَى الهَمْزَةُ عَلَى السَّطْرِ مُنْفَصِلَةً (سُوءاً).",
+                            detectiveHTML: `<div class="grammar-detective"><span class="v" onclick="speakText('تَحَمَّلْتُ')">تحملت</span> <span class="n" onclick="speakText('عِبْئاً')">عبئا</span> كبيرا ونلت <span class="n" onclick="speakText('جَزَاءً')">جزاء</span> وفاقا.</div>`,
+                            detectiveVoiced: "تَحَمَّلْتُ عِبْئاً كَبِيراً وَنِلْتُ جَزَاءً وِفَاقاً.",
+                            puzzleWords: ["شَرِبْتُ", "مَاءً", "وَرَأَيْتُ", "سُوءاً"],
+                            puzzleTarget: "شربت ماء ورأيت سوءا",
+                            puzzleVoiced: "شَرِبْتُ مَاءً وَرَأَيْتُ سُوءاً"
+                        },
+                        {
+                            id: "rule_7",
+                            nameVoiced: "هَمْزَةُ الإِعْرَابِ المُتَطَرِّفَةُ المَتْبُوعَةُ بِضَمِيرٍ",
+                            labVoiced: "هِيَ هَمْزَةٌ مُتَطَرِّفَةٌ تَقَعُ فِي كَلِمَةٍ تَنْتَهِي بِأَلِفٍ مَمْدُودَةٍ وَيَأْتِي بَعْدَهَا ضَمِيرٌ مُتَّصِلٌ يَحْصُرُهَا بَيْنَهُ وَبَيْنَ الأَلِفِ. يَتَغَيَّرُ شَكْلُ كِتَابَةِ هَذِهِ الهَمْزَةِ تَمَاماً تَبَعاً لِلْمَوْقِعِ الإِعْرَابِيِّ لِلْكَلِمَةِ:\nتُكْتَبُ عَلَى الوَاوِ فِي حَالَةِ الرَّفْعِ مِثْلُ: (كَانَ أَبْنَاؤُنَا مُتَفَوِّقِينَ).\nتُكْتَبُ عَلَى السَّطْرِ فِي حَالَةِ النَّصْبِ مِثْلُ: (إِنَّ أَبْنَاءَنَا مُتَفَوِّقُونَ).\nتُكْتَبُ عَلَى نَبْرَةٍ فِي حَالَةِ الجَرِّ مِثْلُ: (أَثْنَيْتُ عَلَى أَبْنَائِنَا).",
+                            detectiveHTML: `<div class="grammar-detective">١. <span class="v" onclick="speakText('كَانَ')">كان</span> <span class="n" onclick="speakText('أَبْنَاؤُنَا')">أبناؤنا</span> كراماً.<br>٢. <span class="p" onclick="speakText('إِنَّ')">إن</span> <span class="n" onclick="speakText('أَبْنَاءَنَا')">أبناءنا</span> فضلاء.<br>٣. مررت <span class="p" onclick="speakText('بِأَبْنَائِنَا')">بأبنائنا</span> الأذكياء.</div>`,
+                            detectiveVoiced: "واحد: كَانَ أَبْنَاؤُنَا كِرَاماً. اثنين: إِنَّ أَبْنَاءَنَا فُضَلَاءَ. ثلاثة: مَرَرْتُ بِأَبْنَائِنَا الأَذْكِيَاءِ.",
+                            puzzleWords: ["إِنَّ", "أَبْنَاءَنَا", "هُمْ", "أَمَلُنَا"],
+                            puzzleTarget: "إن أبناءنا هم أملنا",
+                            puzzleVoiced: "إِنَّ أَبْنَاءَنَا هُمْ أَمَلُنَا"
+                        },
+                        {
+                            id: "rule_8",
+                            nameVoiced: "قَوَاعِدُ (أَلَّا) بِفَتْحِ الهَمْزَةِ وَ(إِلَّا) بِكَسْرِ الهَمْزَةِ",
+                            labVoiced: "أَوَّلاً: (أَلَّا) - الهَمْزَةُ فَوْقَ الأَلِفِ، تَنْقَسِمُ إِلَى ثَلَاثَةِ أَنْوَاعٍ:\nأَلَّا النَّاصِبَةُ: وَهِيَ المُكَوَّنَةُ مِنْ (أَنْ) المَصْدَرِيَّةِ النَّاصِبَةِ + (لَا) النَّافِيَةِ، وَيَأْتِي بَعْدَهَا فِعْلٌ مُضَارِعٌ مَنْصُوبٌ، وَيُمْكِنُ تَمْيِيزُهَا بِتَقْدِيرِ نَفْيِ الفِعْلِ مِثْلُ: (يَجِبُ أَلَّا تَفْشَلَ)، أَيْ: يَجِبُ عَدَمُ الفَشَلِ.\nأَلَا الَّتِي تُفِيدُ العَرْضَ: وَيَأْتِي بَعْدَهَا فِعْلٌ مُضَارِعٌ مَرْفُوعٌ وَتَدُلُّ عَلَى طَلَبٍ بِرِفْقٍ مَعَ إِثْبَاتِ الفِعْلِ مِثْلُ: (أَلَا تَجْتَهِدُ فِي دِرَاسَتِكَ).\nأَلَا الاسْتِفْتَاحِيَّةُ: وَهِيَ أَدَاةُ تَنْبِيهٍ تَأْتِي فِي بِدَايَةِ الكَلَامِ وَلَا يَلِيهَا فِعْلٌ مُضَارِعٌ مَنْصُوبٌ مِثْلُ قَوْلِهِ تَعَالَى: {أَلَا إِنَّ أَوْلِيَاءَ اللَّهِ لَا خَوْفٌ عَلَيْهِمْ}.\nثَانِيَاً: (إِلَّا) - الهَمْزَةُ تَحْتَ الأَلِفِ، وَتَنْقَسِمُ إِلَى نَوْعَيْنِ:\nإِلَّا الجَازِمَةُ: وَهِيَ المُكَوَّنَةُ مِنْ (إِنْ) الشَّرْطِيَّةِ الجَازِمَةِ + (لَا) النَّافِيَةِ، وَيَأْتِي بَعْدَهَا فِعْلٌ مُضَارِعٌ مَجْزُومٌ وَهُوَ فِعْلُ الشَّرْطِ أَوْ جَوَابُهُ، مِثْلُ: (إِلَّا تَنْصُرُوهُ فَقَدْ نَصَرَهُ اللَّهُ)، وَأَحْيَاناً يُحْذَفُ فِعْلُ الشَّرْطِ بَعْدَهَا وَيَبْقَى جَوَابُ الشَّرْطِ مِثْلُ: (اجْتَهِدْ وَإِلَّا تَفْشَلْ)، وَالتَّقْدِيرُ: وَإِلَّا تَجْتَهِدْ تَفْشَلْ.\nإِلَّا الِاسْتِثْنَائِيَّةُ: وَهِيَ أَدَاةُ اسْتِثْنَاءٍ تَقَعُ بَعْدَهَا الأَسْمَاءُ مِثْلُ: (حَضَرَ الطُّلَّابُ إِلَّا زَيْداً).",
+                            detectiveHTML: `<div class="grammar-detective">١. يَجِبُ <span class="p" onclick="speakText('أَلَّا')">ألا</span> <span class="v" onclick="speakText('تُهْمِلَ')">تهمل</span> المذاكرة.<br>٢. ذَاكِرْ وَ <span class="p" onclick="speakText('إِلَّا')">إلا</span> <span class="v" onclick="speakText('تَفْشَلْ')">تفشل</span> فِي الاختيار.<br>٣. نجح الطلاب <span class="p" onclick="speakText('إِلَّا')">إلا</span> <span class="n" onclick="speakText('مُهْمِلاً')">مهملاً</span>.</div>`,
+                            detectiveVoiced: "واحد: يَجِبُ أَلَّا تُهْمِلَ المُذَاكَرَةَ. اثنين: ذَاكِرْ وَإِلَّا تَفْشَلْ فِي الِاخْتِيَارِ. ثلاثة: نَجَحَ الطُّلَّابُ إِلَّا مُهْمِلًا.",
+                            puzzleWords: ["عَلَيْكَ", "أَلَّا", "تَكْذِبَ", "أَبَداً"],
+                            puzzleTarget: "عليك ألا تكذب أبدا",
+                            puzzleVoiced: "عَلَيْكَ أَلَّا تَكْذِبَ أَبَداً"
+                        }
+                    ]
+                }
+            ]
+        };
+
+        // الذاكرة المؤقتة لتخزين الكلمات والترتيب الخاص بكل أحجية تفاعلية للبازل
+        const puzzleStates = {};
+
+        // بناء وعرض واجهة التطبيق بشكل ديناميكي واحترافي بالكامل دون حذف أي تفاصيل
+        function renderApp() {
+            const container = document.getElementById('appContainer');
+            container.innerHTML = '';
+
+            appData.parts.forEach(part => {
+                const partDiv = document.createElement('div');
+                partDiv.className = 'part-container';
+                
+                const partTitle = document.createElement('div');
+                partTitle.className = 'part-title';
+                partTitle.innerText = removeDiacritics(part.titleVoiced);
+                partTitle.onclick = () => speakText(part.titleVoiced);
+                partDiv.appendChild(partTitle);
+
+                part.rules.forEach(rule => {
+                    const card = document.createElement('div');
+                    card.className = 'rule-card';
+
+                    // عنوان القاعدة
+                    const header = document.createElement('div');
+                    card.appendChild(header);
+                    
+                    const headerTitle = document.createElement('span');
+                    headerTitle.className = 'rule-header';
+                    headerTitle.innerText = removeDiacritics(rule.nameVoiced);
+                    headerTitle.onclick = () => speakText(rule.nameVoiced);
+                    header.appendChild(headerTitle);
+
+                    // تابات التحكم التفاعلية لفتح الأقسام الثلاثة
+                    const tabs = document.createElement('div');
+                    tabs.className = 'icon-tabs';
+                    tabs.innerHTML = `
+                        <button class="tab-btn active" onclick="switchTab('${rule.id}', 'lab', this)"> 🔬 المختبر النحوي </button>
+                        <button class="tab-btn" onclick="switchTab('${rule.id}', 'detective', this)"> 🔍 المحقق النحوي </button>
+                        <button class="tab-btn" onclick="switchTab('${rule.id}', 'puzzle', this)"> 🧩 بازل التحدي </button>
+                    `;
+                    card.appendChild(tabs);
+
+                    // الأقسام المحتواة بالتفصيل
+                    // ١. المختبر النحوي
+                    const labSection = document.createElement('div');
+                    labSection.id = `${rule.id}_lab`;
+                    labSection.className = 'content-section';
+                    labSection.innerText = removeDiacritics(rule.labVoiced);
+                    card.appendChild(labSection);
+
+                    // ٢. المحقق النحوي
+                    const detSection = document.createElement('div');
+                    detSection.id = `${rule.id}_detective`;
+                    detSection.className = 'content-section hidden';
+                    
+                    const legend = document.createElement('div');
+                    legend.className = 'legend';
+                    legend.innerHTML = `
+                        <div class="legend-item"><span class="dot" style="background:${getComputedStyle(document.documentElement).getPropertyValue('--verb-color')}"></span> الأفعال </div>
+                        <div class="legend-item"><span class="dot" style="background:${getComputedStyle(document.documentElement).getPropertyValue('--noun-color')}"></span> الأسماء </div>
+                        <div class="legend-item"><span class="dot" style="background:${getComputedStyle(document.documentElement).getPropertyValue('--particle-color')}"></span> الحروف والأدوات </div>
+                    `;
+                    detSection.appendChild(legend);
+
+                    const detContent = document.createElement('div');
+                    detContent.innerHTML = rule.detectiveHTML;
+                    detSection.appendChild(detContent);
+                    card.appendChild(detSection);
+
+                    // ٣. بازل التحدي
+                    const puzSection = document.createElement('div');
+                    puzSection.id = `${rule.id}_puzzle`;
+                    puzSection.className = 'content-section hidden';
+                    puzSection.innerHTML = `
+                        <div class="puzzle-container">
+                            <div class="puzzle-slots" id="${rule.id}_slots"></div>
+                            <div class="puzzle-words" id="${rule.id}_words"></div>
+                            <div class="puzzle-feedback" id="${rule.id}_feedback"></div>
+                        </div>
+                    `;
+                    card.appendChild(puzSection);
+
+                    partDiv.appendChild(card);
+                    
+                    // تهيئة بيانات البازل للقاعدة الحالية
+                    puzzleStates[rule.id] = {
+                        wordsRaw: rule.puzzleWords,
+                        target: rule.puzzleTarget,
+                        voicedTarget: rule.puzzleVoiced,
+                        currentWords: []
+                    };
+                });
+
+                container.appendChild(partDiv);
+            });
+        }
+
+        // دالة تبديل التابات التفاعلية المحدثة مع خاصية النطق الكامل لاسم التاب ومحتواه عند النقر
+        function switchTab(ruleId, tabType, btnElement) {
+            const card = btnElement.closest('.rule-card');
+            
+            // إخفاء جميع الأقسام وإلغاء تفعيل الأزرار داخل الكارت الحالي
+            card.querySelectorAll('.content-section').forEach(sec => sec.classList.add('hidden'));
+            card.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            // تفعيل الزر والتاب المختار
+            btnElement.classList.add('active');
+            const targetSection = document.getElementById(`${ruleId}_${tabType}`);
+            targetSection.classList.remove('hidden');
+
+            // إيجاد بيانات القاعدة الحالية للنطق
+            const ruleData = appData.parts[0].rules.find(r => r.id === ruleId);
+
+            if (tabType === 'lab') {
+                speakText("المُخْتَبَر النَّحْوِي. " + ruleData.labVoiced);
+            } else if (tabType === 'detective') {
+                speakText("المُحَقِّق النَّحْوِي. " + ruleData.detectiveVoiced);
+            } else if (tabType === 'puzzle') {
+                speakText("بَازِل التَّحَدِّي. رَتِّبِ الكَلِمَاتِ لِتَكْوِينَ جُمْلَةً صَحِيحَةً.");
+                initPuzzle(ruleId);
+            }
+        }
+
+        // تهيئة وبناء البازل التفاعلي لكل قاعدة بشكل جذاب ومتقن
+        function initPuzzle(ruleId) {
+            const state = puzzleStates[ruleId];
+            state.currentWords = [];
+            
+            const slotsContainer = document.getElementById(`${ruleId}_slots`);
+            const wordsContainer = document.getElementById(`${ruleId}_words`);
+            const feedback = document.getElementById(`${ruleId}_feedback`);
+            
+            slotsContainer.innerHTML = '';
+            wordsContainer.innerHTML = '';
+            feedback.innerText = '';
+            feedback.className = 'puzzle-feedback';
+
+            // ترتيب عشوائي للكلمات المبعثرة
+            const shuffled = [...state.wordsRaw].sort(() => Math.random() - 0.5);
+
+            shuffled.forEach(wordVoiced => {
+                const wordBtn = document.createElement('div');
+                wordBtn.className = 'word-card';
+                wordBtn.innerText = removeDiacritics(wordVoiced);
+                wordBtn.onclick = () => {
+                    handleWordClick(ruleId, wordVoiced, wordBtn);
+                };
+                wordsContainer.appendChild(wordBtn);
+            });
+        }
+
+        // معالجة اختيار الكلمات داخل البازل ونطقها الفوري والتحقق التام من الإجابة الصائبة
+        function handleWordClick(ruleId, wordVoiced, btnElement) {
+            const state = puzzleStates[ruleId];
+            
+            // نطق الكلمة عند الضغط عليها
+            speakText(wordVoiced);
+            
+            state.currentWords.push(removeDiacritics(wordVoiced));
+            
+            const slot = document.createElement('div');
+            slot.className = 'word-card';
+            slot.style.borderColor = 'var(--accent)';
+            slot.innerText = removeDiacritics(wordVoiced);
+            document.getElementById(`${ruleId}_slots`).appendChild(slot);
+            
+            btnElement.style.visibility = 'hidden';
+            
+            // التحقق من اكتمال الترتيب الصحيح للبازل ومطابقته للهدف
+            const currentSentence = state.currentWords.join(" ");
+            if (state.currentWords.length === state.wordsRaw.length) {
+                const feedback = document.getElementById(`${ruleId}_feedback`);
+                if(currentSentence === removeDiacritics(state.target)) {
+                    feedback.className = "puzzle-feedback success";
+                    feedback.innerText = " 🎉 أحسنت! ترتيب صحيح ومتقن للقاعدة.";
+                    speakText("أَحْسَنْتَ تَرْتِيبٌ صَحِيحٌ وَمُتْقَنٌ لِلْقَاعِدَةِ. " + state.voicedTarget);
+                } else {
+                    feedback.className = "puzzle-feedback";
+                    feedback.style.color = "var(--accent)";
+                    feedback.innerText = " ❌ الترتيب غير صحيح، حاول مرة أخرى.";
+                    speakText("التَّرْتِيبُ غَيْرُ صَحِيحٍ، حَاوِلْ مَرَّةً أُخْرَى.");
+                    setTimeout(() => initPuzzle(ruleId), 2500);
+                }
+            }
+        }
+
+        // تشغيل التطبيق بالكامل عند تحميل الصفحة
+        window.onload = () => {
+            renderApp();
+        };
+    </script>
+</body>
+</html>
